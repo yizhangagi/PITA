@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PITA: Unified Multimodal Flow Modeling in Raw Pixel Space</title>
+<meta name="description" content="One flow Transformer for raw RGB pixels and text. Explore PITA's image generation, local editing, visual understanding, and spatial planning results.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/brand/mark.svg">
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('pita-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=7491f560c1">
+<script defer src="assets/js/content.js?v=b41419abf2"></script>
+<script defer src="assets/js/features.js?v=668e9bd7e0"></script>
+<script defer src="assets/js/main.js?v=5dacc617db"></script>
+<script defer src="assets/js/research.js?v=ca6df26f19"></script>
+<script defer src="assets/js/cloud.js?v=01939e8128"></script>
+<script defer src="assets/js/motion.js?v=b59bb66ddd"></script>
+<script defer src="assets/js/method.js?v=75cff9f5f1"></script>
+<script defer src="assets/js/curves.js?v=ad95a44def"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="braces" viewBox="0 0 24 24"><path d="M9 3C3 3 9 12 2 12c7 0 1 9 7 9M15 3c6 0 0 9 7 9-7 0-1 9-7 9"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+</svg>
+<div id="read-progress"></div>
+<a class="skip" href="#method">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a href="#overview" class="brand"><img src="assets/brand/mark.svg" alt="">PITA</a>
+<nav id="links" aria-label="Main navigation"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#gallery">Generation</a><a href="#understanding">Understanding</a><a href="#editing">Editing</a><a href="#planning">Planning</a><a href="#inside">Inside PITA</a><a href="#results">Results</a></nav>
+<div class="tools">
+<button class="circle" id="theme" aria-label="Toggle dark mode"><svg><use href="#moon"/></svg></button>
+<button class="circle" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</div></div></header>
+<main id="overview">
+<section class="hero" aria-labelledby="title">
+<h1 id="title"><span class="sr">PITA: </span>
+<span class="mast" aria-hidden="true">
+<canvas id="pixels"></canvas>
+<svg id="logo" viewBox="0 0 454 136" aria-hidden="true">
+<defs><clipPath id="letters"><path clip-rule="evenodd" d="M1 135V1h65C140 1 140 97 66 97H42v38ZM42 33v32h18C83 65 83 33 60 33ZM127 1h41v134h-41ZM180 1h121v35h-40v99h-41V36h-40ZM315 135H273L324 1h51l51 134h-44l-7-23h-52ZM333 82h32l-16-49Z" transform="scale(1.063 1)"/></clipPath></defs>
+<g clip-path="url(#letters)"><rect width="454" height="136" fill="#22223c"/><g id="tiles"></g></g>
+</svg>
+</span>
+<span class="paper-title">Unified Multimodal Flow Modeling in Raw Pixel Space</span></h1>
+<div class="authors"><span>Yi Zhang<sup>1</sup></span><span>Run Luo<sup>2</sup></span><span>Xiaohao Liu<sup>2</sup></span><span>Jiaheng Wei<sup>3</sup></span><span>Lu Wang<sup>1</sup></span><span>Xiaobo Xia<sup>1,†</sup></span></div>
+<div class="affiliations"><span><sup>1</sup>University of Science and Technology of China</span><span><sup>2</sup>National University of Singapore</span><span><sup>3</sup>Hong Kong University of Science and Technology (Guangzhou)</span></div>
+<div class="correspondence"><sup>†</sup> Corresponding author <a href="mailto:xiaoboxia@ustc.edu.cn">xiaoboxia@ustc.edu.cn</a></div>
+<div class="hero-buttons">
+<button type="button" class="pill primary" data-release="paper" disabled><span aria-hidden="true">▤</span><span class="btn-label">Paper</span></button>
+<button type="button" class="pill" data-release="hfPaper" disabled><span aria-hidden="true">🤗</span><span class="btn-label">HF Paper</span></button>
+<button type="button" class="pill" data-release="code" disabled><svg class="pill-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="btn-label">Code</span></button>
+<button type="button" class="pill" data-release="model" disabled><span aria-hidden="true">🤗</span><span class="btn-label">Model</span></button>
+</div></section>
+<section id="film" aria-label="PITA project film">
+<video controls muted loop playsinline preload="none" poster="assets/media/pita-cover.jpg?v=45027a9553" aria-label="PITA — Unified Multimodal Flow Modeling in Raw Pixel Space" aria-describedby="film-summary">
+<source src="assets/media/pita.mp4?v=e6fa8f2967" type="video/mp4">
+<a href="assets/media/pita.mp4?v=e6fa8f2967">Open the PITA film</a>
+</video>
+<div class="film-controls" hidden>
+<button id="film-play" aria-label="Play film"><svg><use href="#play"/></svg></button>
+<span class="film-clock">0:00</span>
+<input type="range" id="film-seek" min="0" max="104" step="0.05" value="0" aria-label="Film position">
+<span class="film-duration">1:44</span>
+<button id="film-sound" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted-x" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+<button id="film-full" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+</div>
+<a id="film-file" hidden href="assets/media/pita.mp4?v=e6fa8f2967">Open film ↗</a>
+<p class="sr" id="film-summary">The film opens with the paper title, authors and institutions. PITA uses a shared Transformer for raw RGB patches and text embeddings. Diagrams illustrate feature alignment and learned guidance. The generated images show a backlit portrait, a sailboat below Mount Fuji and a tortoise-shaped teapot. Further examples demonstrate resolution extrapolation, visual question answering, a puppy wearing a new bandana and a route across a frozen lake. PCA maps and point clouds show how image features change across layers. Attention maps for a question about a rider’s helmet illustrate the effect of text noise during training. The film shows how performance scales with model size during pretraining, then compares visual representations and inference speed, then closes with a mosaic of generated images spelling PITA. Original score for piano, strings, harp and percussion. No narration.</p>
+</section>
+
+<section class="section" id="method"><div class="wrap">
+<h2 class="kicker">Method</h2>
+<div id="fig-tabs" class="choice" role="group" aria-label="Method topics"></div>
+<div class="diagram-live">
+<div class="method-copy">
+<h3 id="fig-title"></h3>
+<p id="fig-copy"></p>
+</div>
+<figure><div id="fig-art"></div></figure>
+<div class="method-controls">
+<button class="circle" type="button" id="method-play" aria-label="Play explanation"></button>
+<div id="fig-options" role="group" aria-label="Explanation steps"></div>
+</div>
+</div>
+</div></section>
+<section class="section tint centered" id="gallery">
+<div class="wrap">
+<h2 class="kicker" id="selected">Image generation</h2>
+<div id="prints" aria-label="Six PITA generations"></div>
+<div class="gallery-head" id="resolution"><h3>Zero-Shot Extrapolation</h3></div>
+<div id="size-choices" class="choice" role="group" aria-label="Resolution examples"></div>
+<div id="size-grid"></div>
+</div>
+</section>
+<section id="understanding" class="section wrap">
+<h2 class="kicker">Visual understanding</h2>
+<div class="pick" id="benchmarks" role="group" aria-label="Question examples"></div>
+<div id="ask" class="showcase">
+<div class="qmedia" id="question-image"></div>
+<div class="qa-copy">
+<div class="q-label">Question</div>
+<h3 id="ask-text"></h3>
+<div class="q-label reply">PITA</div>
+<div id="answer" aria-live="polite"></div>
+<div class="bar"><div class="small" id="case-number"></div>
+<div class="tools">
+<button class="circle" id="prev-q" aria-label="Previous question"><svg class="back"><use href="#arrow"/></svg></button>
+<button class="circle" id="next-q" aria-label="Next question"><svg><use href="#arrow"/></svg></button>
+</div></div></div>
+</div>
+</section>
+<section id="editing" class="section tint">
+<div class="wrap">
+<h2 class="kicker">Local editing</h2>
+<div class="bar controls-row">
+<div class="choice" role="group" aria-label="Editing examples" id="scenes"></div>
+<div class="switch" id="editmode" role="group" aria-label="Edit comparison"><button>Side by side</button><button>Slider</button></div>
+</div>
+<div id="compare"></div>
+<div class="editline"><strong id="instruction" aria-live="polite"></strong></div>
+</div></section>
+<section id="planning" class="section wrap">
+<h2 class="kicker">Spatial planning</h2>
+<p class="lead">Given a map, PITA jointly predicts a path to the goal and the sequence of moves that traces it.</p>
+<div class="choice" id="families" role="group" aria-label="Planning task"></div>
+<div class="showcase planning-stage">
+<div id="board">
+<img id="plan-input" alt="Planning input" loading="lazy">
+<svg viewBox="0 0 256 256" id="route" aria-hidden="true">
+<polyline id="full-path" fill="none"/>
+<polyline id="pathline" fill="none"/>
+<g id="marker"><circle id="arrival" r="6"/><circle id="tip" r="5.4"/></g>
+</svg>
+</div>
+<div class="plan-copy">
+<h3 id="map-title"></h3>
+<div id="maps" class="choice" role="group" aria-label="Select map"></div>
+<div id="moves" aria-label="Predicted directions"></div>
+<div class="route-tools"><button class="circle" type="button" id="follow" aria-label="Play route"></button><span id="count" class="small"></span></div>
+</div></div>
+</section>
+
+<section class="section" id="inside"><div class="wrap">
+<h2 class="kicker">Representation analysis</h2>
+<p class="lead">We use a color map and a 3D point cloud to track how PITA represents each image patch across its layers.</p>
+<div id="explorer-slot">
+<div id="explorer">
+<div class="bar probe-header"><div class="pick" id="probes" role="group" aria-label="Feature examples"></div></div>
+<div class="probes">
+<figure><figcaption>Input</figcaption><div id="patch-source" class="patch-pad"><img id="clean" alt="Clean input"><i></i></div></figure>
+<figure><figcaption>PCA feature map</figcaption><div class="patch-pad"><canvas id="pca" width="24" height="24" aria-label="PCA feature colors on the patch grid"></canvas><i></i></div></figure>
+<div class="point-pad">
+<canvas id="floor" aria-hidden="true"></canvas>
+<canvas id="cloud" tabindex="0" aria-label="3D point cloud of image patches. Drag or use arrows to rotate. Use the plus and minus keys to zoom. Press Enter to pin a patch and Escape to release."></canvas>
+<div class="point-ring" hidden></div>
+<div class="stage-top"><div class="view-options" role="group" aria-label="Feature layout"></div>
+<button id="expand-cloud" aria-label="Expand feature explorer" title="Expand feature explorer"><svg><use href="#expand"/></svg></button></div>
+<div class="zooms">
+<button id="spin" title="Auto-rotate" aria-label="Auto-rotate"><svg viewBox="0 0 24 24"><path d="M17 7C20 8 22 10 22 12c0 3-4.5 5-10 5S2 15 2 12c0-2.4 3-4.4 8-5M7 4l3 3-3 3M12 11v2"/></svg></button>
+<button title="Zoom out" aria-label="Zoom out">−</button>
+<button title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8 8 0 1 1 1.5 7"/></svg></button>
+<button title="Zoom in" aria-label="Zoom in">+</button>
+<button id="unpin" title="Release pinned patch" hidden aria-label="Release pinned patch"><svg><use href="#close"/></svg></button></div>
+</div></div>
+<div class="layer-controls"><button id="layers-play" class="circle" aria-label="Play layers"><svg><use href="#play"/></svg></button>
+<div class="line"><div class="ruler"></div><input id="layers" type="range" min="1" max="24" value="10" aria-label="Transformer layer">
+<div class="bar" id="milestones"><button data-l="2">L2 · Early</button><button data-l="10">L10 · Middle</button><button data-l="24">L24 · Deep</button></div></div>
+<output id="layer-number" for="layers">L10 / 24</output></div>
+</div></div>
+<dialog id="full-lab" aria-label="PITA feature explorer"></dialog>
+
+<div class="ground-head" id="grounding"><h2 class="kicker">Visual grounding</h2>
+<p class="lead">We vary text noise during training and use heatmaps to show where PITA looks when answering the same question.</p></div>
+<div class="pick" id="questions" role="group" aria-label="Grounding examples"></div>
+<div class="ground">
+<div class="heat-pair"><figure><img id="qa-photo" loading="lazy" alt="Question input"><figcaption>Input</figcaption></figure><figure><img id="heat" loading="lazy" alt="Answer-to-image attention"><figcaption id="heat-label">Attention</figcaption></figure></div>
+<div class="ground-controls"><h3 id="query"></h3>
+<div id="sigma-control"><div class="bar"><label for="sigma">Text noise σ<sub>T</sub></label><strong id="sigma-value"></strong></div><input id="sigma" type="range" min="0" max="3" step="1" value="3" aria-label="Text noise level"><div class="bar" id="sigmas"></div></div>
+</div></div>
+</div></section>
+
+<section class="section wrap" id="results">
+<h2 class="kicker">Results</h2>
+<div id="metrics" class="choice" role="group" aria-label="Key experiments"></div>
+<div class="table-scroll" role="region" aria-label="Results, scroll for more metrics" tabindex="0"><table id="scores"></table></div>
+<p class="source" id="note"></p>
+<div class="latency">
+<div class="bar"><h3>Time per task</h3><div class="choice" id="baselines" role="group" aria-label="Compare inference time against"></div></div>
+<div class="timings">
+<div><div class="bar"><b>Generate an image</b><strong></strong></div></div>
+<div><div class="bar"><b>Answer a question</b><strong></strong></div></div>
+</div>
+<p class="small">Wall time on NVIDIA H200 GPU.</p>
+</div>
+<div id="training-curves">
+<h3>Training curves</h3>
+<div class="choice" id="curve-tabs" role="group" aria-label="Training experiments">
+<button type="button" aria-controls="plot-scaling" aria-pressed="true">Model scaling</button>
+<button type="button" aria-controls="plot-steps" aria-pressed="false">Pixels vs. latents <span>(steps)</span></button>
+<button type="button" aria-controls="plot-flops" aria-pressed="false">Pixels vs. latents <span>(FLOPs)</span></button>
+</div>
+<div id="curve-viewport" tabindex="0" role="region" aria-label="Training curves">
+<div class="paper-plots">
+<div class="experiment" id="plot-scaling" role="img" aria-label="GenEval, DPG-Bench, GQA and OK-VQA scores above total, image flow, text flow and Dual Bi-REPA losses by training tokens for the 2.1B, 665M and 199M models." aria-hidden="false"><img src="assets/plots/scaling.svg?v=f13829207c" width="1412" height="657" loading="lazy" alt=""></div>
+<div class="experiment" id="plot-steps" role="img" aria-label="Raw pixels with and without Dual Bi-REPA versus DINOv2 and SigLIP2 with RAE. GenEval, POPE, MME-Perception and VQAv2 at 665M and 199M by training steps." aria-hidden="true"><img src="assets/plots/steps.svg?v=1881862ac2" width="955" height="398" loading="lazy" alt=""></div>
+<div class="experiment" id="plot-flops" role="img" aria-label="Raw pixels with and without Dual Bi-REPA versus DINOv2 and SigLIP2 with RAE. GenEval, POPE, MME-Perception and VQAv2 at 665M and 199M by total training FLOPs, including teacher and EMA forward passes." aria-hidden="true"><img src="assets/plots/flops.svg?v=685050eb4c" width="999" height="466" loading="lazy" alt=""></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section tint" id="citation"><div class="wrap">
+<div class="kicker">Citation</div><div class="bar"><h2>BibTeX</h2><button id="copy-cite" class="pill"><svg><use href="#copy"/></svg>Copy BibTeX</button></div>
+<pre id="bib">@misc{zhangPITA,
+  title  = {{PITA}: Unified Multimodal Flow Modeling in Raw Pixel Space},
+  author = {Zhang, Yi and Luo, Run and Liu, Xiaohao and Wei, Jiaheng
+            and Wang, Lu and Xia, Xiaobo},
+  note   = {Manuscript}
+}</pre>
+</div></section>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="bar dialog-head"><h2 id="dialog-title"></h2><button class="circle" aria-label="Close dialog" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+</body></html>
