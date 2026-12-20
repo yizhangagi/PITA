@@ -433,7 +433,7 @@ function choices(selector,labels,change,initial=0){
 }
 
 // Populate each URL when the resource is public. Empty entries stay disabled.
-const releases={paper:null,hfPaper:null,code:null,model:null};
+const releases={paper:null,hfPaper:null,code:'https://github.com/yizhangagi/PITA',model:null};
 for(const button of $$('.hero-buttons [data-release]')){
   const url=releases[button.dataset.release];
   if(!url)continue;
