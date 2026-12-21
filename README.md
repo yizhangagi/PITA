@@ -18,7 +18,7 @@
 <p align="center">
   <a href=""><img src="assets/badges/daily-paper.svg" alt="Daily Paper"></a>
   <a href="https://yizhangagi.github.io/PITA/"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
-  <a href=""><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.30448"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
 </p>
 
 </div>
@@ -103,7 +103,7 @@ Operating directly in raw pixel space enables **97.0%** coupled planning success
 
 ## Acknowledgements
 
-Our work is built upon prior open-source efforts including **JUICE** and **REPA**, with **DINOv2** and **SigLIP2** as training-only alignment teachers and **Flan-T5-Small** as the frozen text encoder. We also thank the authors of **GenEval**, **DPG-Bench**, **PIE-Bench++**, **VSP**, and the open-source multimodal benchmarks and dataset communities.
+Our work is built upon prior open-source efforts including **JUICE** and **REPA**, with **DINOv2** and **SigLIP2** as training-only alignment teachers and **Flan-T5-Small** as the frozen text encoder. We also thank the open-source multimodal benchmarks and dataset communities.
 
 ## License
 
@@ -119,7 +119,7 @@ If you find our work useful, please cite:
 @article{zhang2026pita,
   title   = {PITA: Unified Multimodal Flow Modeling in Raw Pixel Space},
   author  = {Zhang, Yi and Luo, Run and Liu, Xiaohao and Wei, Jiaheng and Wang, Lu and Xia, Xiaobo},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.30448},
   year    = {2026}
 }
 ```
