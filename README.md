@@ -14,9 +14,8 @@
   <sup>1</sup>USTC &nbsp;·&nbsp; <sup>2</sup>NUS &nbsp;·&nbsp; <sup>3</sup>HKUST (Guangzhou)
 </p>
 
-<!-- Fill in the empty href values with the corresponding release URLs. -->
 <p align="center">
-  <a href=""><img src="assets/badges/daily-paper.svg" alt="Daily Paper"></a>
+  <a href="https://huggingface.co/papers/2612.30448"><img src="assets/badges/daily-paper.svg" alt="Daily Paper"></a>
   <a href="https://yizhangagi.github.io/PITA/"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2612.30448"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
 </p>
@@ -27,9 +26,8 @@
   <img src="assets/pita-overview.png" alt="Overview of PITA: unified raw-pixel image generation, visual understanding, multi-round patch-exact local editing, zero-shot extrapolation, and internalized 3D feature manifold." width="100%">
 </p>
 
-<!-- Fill in the Daily Paper URL once live on Hugging Face. -->
 <h3 align="center">
-If you find PITA useful, please upvote our <a href="">Daily Paper</a> on Hugging Face.<br>
+If you find PITA useful, please upvote our <a href="https://huggingface.co/papers/2612.30448">Daily Paper</a> on Hugging Face.<br>
 Thank you for your support!
 </h3>
 
